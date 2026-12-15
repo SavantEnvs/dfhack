@@ -1,0 +1,10 @@
+project: savantenvs/dfhack
+target: fuzz-rpc-server
+duration: 1200
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_rpc_server
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-rpc-server/testsuite
